@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gauri's QA Study Hub ♡</title>
+<style>
+:root{--ink:#261746;--pink:#ff5ca8;--lav:#9c7af4;--mint:#9be7d0;--peach:#ffd6b0;--paper:#fff8ff;--line:#eadcf6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff0fb,#f1eaff);min-height:100vh}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh}.sidebar{background:linear-gradient(180deg,#281845,#38245d);color:white;padding:22px 14px;position:sticky;top:0;height:100vh}
+.brand{font-size:24px;font-weight:800;text-align:center;line-height:1.2;margin:8px 0 28px}.brand span{color:#ff8ac3}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#f8eaff;padding:13px 14px;border-radius:15px;text-align:left;font-size:15px;margin:5px 0;cursor:pointer}.nav button.active,.nav button:hover{background:linear-gradient(90deg,#ff5ca8,#c76bdb);color:white}.side-note{position:absolute;bottom:25px;font-size:22px;font-style:italic;color:#ff8ac3;text-align:center;width:calc(100% - 28px)}
+main{padding:22px;max-width:1600px;width:100%;margin:auto}.hero{background:linear-gradient(100deg,#ffdff2,#f1e7ff 65%,#fff4e4);border:1px solid #f0d8f5;border-radius:24px;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:0 8px 24px #d7bce333;margin-bottom:18px}.hero h1{font-size:clamp(24px,3vw,38px);margin:0 0 8px}.hero p{font-size:16px;margin:0;line-height:1.5}.hero .quote{font-weight:700;color:#a33175;margin-top:12px}.hero-art{font-size:78px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:16px}.panel{background:#ffffffd9;border:1px solid var(--line);border-radius:21px;padding:20px;box-shadow:0 5px 18px #cdb8e326;margin-bottom:16px}.panel h2{font-size:21px;margin:0 0 14px}.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.module{border:1px solid #edb9dc;border-radius:18px;padding:16px;background:linear-gradient(140deg,#ffe2f1,#ffd3e9);min-height:170px;display:flex;flex-direction:column}.module:nth-child(2){background:linear-gradient(140deg,#e7e1ff,#d9d7ff);border-color:#c8b8ff}.module:nth-child(3){background:linear-gradient(140deg,#d9f8ee,#c5f0e3);border-color:#a6e4d0}.module:nth-child(4){background:linear-gradient(140deg,#fff0d9,#ffe0b9);border-color:#ffd1a0}.module:nth-child(5){background:linear-gradient(140deg,#e9e2ff,#d9ccff);border-color:#c7b5ff}.module:nth-child(6){background:linear-gradient(140deg,#ffe4d9,#ffd0c7);border-color:#ffc0ad}.module .emoji{font-size:32px}.module h3{margin:8px 0 6px;font-size:17px}.module p{font-size:13px;line-height:1.4;margin:0 0 12px}.btn{border:0;background:linear-gradient(90deg,#ff4e9d,#b65ce0);color:white;font-weight:700;border-radius:24px;padding:10px 15px;cursor:pointer;margin-top:auto}.btn.secondary{background:linear-gradient(90deg,#7350c8,#a16be6)}.btn.soft{background:#ffe1f1;color:#7a285e}.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}.progress-ring{height:126px;width:126px;border-radius:50%;background:conic-gradient(#2eb9a4 var(--progress,0%),#ded2f6 0);display:grid;place-items:center;margin:12px auto}.progress-ring:before{content:"";height:98px;width:98px;border-radius:50%;background:#fff;grid-area:1/1}.progress-ring strong{grid-area:1/1;z-index:1;font-size:27px}.track{display:grid;gap:10px}.track div{display:flex;justify-content:space-between;gap:10px;font-size:14px}.track span{color:#9b8bb5}.challenge{background:linear-gradient(120deg,#fff0d8,#ffe4f3);text-align:center}.challenge .big{font-size:35px}.lower{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:14px}.tooltiles{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tile{border:1px solid #e5d4f7;background:#f8f2ff;border-radius:13px;padding:13px;text-align:center;font-size:13px;cursor:pointer}.tile b{display:block;font-size:23px;margin-bottom:6px}.motivation{background:linear-gradient(135deg,#ffe5f3,#f1e5ff);text-align:center}.motivation blockquote{font-size:17px;font-weight:700;font-style:italic;line-height:1.5}.gift{background:linear-gradient(135deg,#fff0d5,#ffe1ed);text-align:center}.hidden{display:none!important}.content-view{min-height:450px}.content-view h2{font-size:25px}.content-view .lesson{padding:16px;border-radius:16px;background:#f8f2ff;margin:12px 0;line-height:1.6}.content-view ul{line-height:1.8}.question{font-weight:700;font-size:18px;margin:18px 0}.answers{display:grid;gap:10px}.answers button{border:1px solid #dfd0f4;background:#fff;border-radius:12px;padding:12px;text-align:left;cursor:pointer;color:var(--ink)}.answers button:hover{background:#f4eaff}.feedback{margin:12px 0;font-weight:700}.small{font-size:13px;color:#7c6a99}.bar{height:10px;background:#eadcf6;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#ff5ca8,#a16be6);width:0}.textarea{width:100%;min-height:100px;border:1px solid #e0d0f1;border-radius:14px;padding:12px;font:inherit}.toast{background:#e1fff3;padding:12px;border-radius:12px;margin:12px 0;color:#136c58}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:12px}.brand{margin:5px 0 12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.side-note{display:none}.grid{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{font-size:55px}}
+@media(max-width:540px){main{padding:12px}.hero{padding:20px}.hero-art{display:none}.modules{grid-template-columns:1fr}.nav button{padding:10px 12px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand">👑 Gauri's<br><span>QA Study Hub ♡</span></div>
+<nav class="nav">
+<button class="active" data-view="home">🏠 Home</button><button data-view="modules">📚 Study Modules</button><button data-view="quiz">❓ Daily Quiz</button><button data-view="interview">👩‍💻 Interview Prep</button><button data-view="progress">📊 Progress Tracker</button><button data-view="motivation">💗 Motivation Zone</button><button data-view="note">🎁 Our Special Note</button>
+</nav><div class="side-note">You're amazing! ♡</div>
+</aside>
+<main>
+<header class="hero">
+<div><h1>Hey Madamjiii! 💗</h1><p><b>Dream big. Study step by step.<br>Become a confident QA Engineer!</b></p><div class="quote">“I am always cheering for you — Your Makdya ♡”</div></div>
+<div class="hero-art">👩🏻‍💻 💕</div>
+</header>
+<section id="home" class="view">
+<div class="grid">
+<div class="panel"><h2>🎓 Study Modules <span class="small">Beginner → Advanced</span></h2><div class="modules" id="moduleCards"></div></div>
+<div>
+<div class="panel"><h2>📊 Your Progress <button class="btn soft" style="float:right" onclick="showView('progress')">Keep Going! 💕</button></h2><div class="progress-ring" id="ring"><strong id="percent">0%</strong></div><div class="track" id="track"></div><p class="small" style="text-align:center">A little progress every day leads to big results! ❤️</p></div>
+<div class="panel challenge"><h2>🎯 Daily Challenge</h2><div class="big">✨</div><b>Answer 5 QA questions</b><p class="small">Manual Testing + Selenium + Java</p><button class="btn secondary" onclick="showView('quiz')">Start Challenge →</button></div>
+</div></div>
+<div class="lower">
+<div class="panel"><h2>🧰 Quick Tools</h2><div class="tooltiles"><div class="tile" onclick="showView('quiz')"><b>▶️</b>Practice Tests</div><div class="tile" onclick="showView('modules')"><b>💻</b>Concepts</div><div class="tile" onclick="showView('interview')"><b>📄</b>Interview Q&A</div><div class="tile" onclick="showView('progress')"><b>⭐</b>Progress</div></div></div>
+<div class="panel motivation"><h2>💗 Motivation Zone</h2><blockquote>“You are capable of achieving so much, Gauri! Every small step counts.”</blockquote><button class="btn soft" onclick="showView('motivation')">Read More →</button></div>
+<div class="panel gift"><h2>🎁 Surprise for You</h2><p>Complete today's challenge and unlock a special message from Makdya! 💌</p><button class="btn secondary" onclick="showView('note')">Open your note ♡</button></div>
+</div>
+</section>
+<section id="modules" class="view content-view hidden"></section>
+<section id="quiz" class="view content-view hidden"></section>
+<section id="interview" class="view content-view hidden"></section>
+<section id="progress" class="view content-view hidden"></section>
+<section id="motivation" class="view content-view hidden"></section>
+<section id="note" class="view content-view hidden"></section>
+</main></div>
+<script>
+const modules=[
+{key:"manual",icon:"📝",name:"Manual Testing",desc:"Concepts, SDLC, STLC, test cases & examples",topics:[["What is Software Testing?","Software testing is the process of checking whether an application behaves as expected and finding defects before users are affected.","Example: In a login page, test valid credentials, invalid password, empty fields, and locked account behavior."],["SDLC & STLC","SDLC is the software development life cycle. STLC is the testing life cycle: requirement analysis, test planning, test design, environment setup, execution, and closure.","Example: Before testing a shopping cart, QA reviews requirements, writes test cases, prepares data, executes tests, and reports results."],["Bug Life Cycle","A defect may move through New → Assigned → Open → Fixed → Retest → Verified → Closed; it can also be Reopened or Rejected.","Example: Report a checkout total mismatch, retest after the developer fix, then close when it works."],["Test Case & Scenario","A test scenario describes what to verify; a test case lists steps, data, expected result, and actual result.","Scenario: Verify login. Test case: Enter valid username/password and confirm dashboard opens."]]},
+{key:"selenium",icon:"🟩",name:"Selenium with Java",desc:"Web automation foundations and framework concepts",topics:[["What is Selenium?","Selenium WebDriver automates browser interactions such as click, type, navigation, and element checks.","Example: Use driver.findElement(By.id(\"username\")).sendKeys(\"Gauri\"); to enter a username."],["Locators","Common locators: id, name, className, tagName, linkText, partialLinkText, CSS selector, and XPath.","Prefer stable unique IDs or CSS selectors; use XPath when the DOM relationship needs to be expressed."],["TestNG","TestNG organizes tests using annotations such as @Test, @BeforeMethod, @AfterMethod, groups, assertions, and reports.","A setup method can open the browser before each test; assertions verify expected results."],["Page Object Model","POM separates page locators and actions into page classes, keeping tests readable and easier to maintain.","LoginPage may contain username, password, login button locators and a login() method."]]},
+{key:"api",icon:"🔵",name:"API Testing",desc:"HTTP methods, status codes, Postman & validation",topics:[["What is API Testing?","API testing validates communication between systems by checking requests, responses, status codes, data, and behavior.","Example: Send POST /login with valid data and verify a token is returned."],["HTTP Methods & Status Codes","GET reads; POST creates or submits; PUT replaces; PATCH partially updates; DELETE removes. 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found, 500 Server Error.","Check both the status and response body—not only whether the request succeeded."],["Postman Checks","Validate status code, response fields, data types, headers, response time, and negative scenarios.","Try missing required fields, invalid tokens, malformed data, and boundary values."]]},
+{key:"sql",icon:"🗄️",name:"SQL Concepts",desc:"Queries, filtering, joins and QA data checks",topics:[["SELECT & WHERE","SELECT retrieves columns; WHERE filters rows.","SELECT name FROM employees WHERE department='QA';"],["JOINs","INNER JOIN returns matching records; LEFT JOIN keeps all left-side rows and matching right-side rows.","Use joins to verify an order record and its customer details belong together."],["GROUP BY & COUNT","GROUP BY summarizes rows; COUNT counts records.","SELECT status, COUNT(*) FROM bugs GROUP BY status; can summarize defects by status."]]},
+{key:"interview",icon:"💬",name:"Interview Questions",desc:"Frequently asked questions with easy answers",topics:[["What is the difference between severity and priority?","Severity describes the impact of a defect; priority describes how urgently it should be fixed.","Example: A crash on payment may be high severity and high priority; a typo on a rarely used page may be low severity and low priority."],["What is regression testing?","Regression testing checks that recent code changes have not broken existing functionality.","After a login fix, retest login and related flows such as logout, session handling, and navigation."],["What is smoke testing?","Smoke testing is a quick check of critical functionality to decide whether a build is stable enough for deeper testing.","Check app launch, login, core navigation, and one key workflow."]]},
+{key:"projects",icon:"🏆",name:"Real Project Practice",desc:"Practice explaining QA work with confidence",topics:[["Explain your project","Use this structure: project purpose, users, your role, features tested, test types, tools, one defect, and outcome.","Practice explaining a CRM or employee-management application in 1–2 minutes; only describe work you actually performed."],["How do you report a bug?","Include concise title, environment, preconditions, steps, actual result, expected result, severity, and evidence.","Example title: Login page accepts an incorrect password without showing an error."]]}
+];
+let completed=JSON.parse(localStorage.getItem("qaDone")||"[]"),quizDone=JSON.parse(localStorage.getItem("qaQuizDone")||"[]");
+function save(){localStorage.setItem("qaDone",JSON.stringify(completed));localStorage.setItem("qaQuizDone",JSON.stringify(quizDone));renderProgress();}
+function renderCards(){document.getElementById("moduleCards").innerHTML=modules.map(m=>`<div class="module"><div class="emoji">${m.icon}</div><h3>${m.name}</h3><p>${m.desc}</p><button class="btn" onclick="openModule('${m.key}')">Start Learning →</button></div>`).join("");}
+function renderProgress(){let total=modules.reduce((n,m)=>n+m.topics.length,0),pct=Math.round(completed.length/total*100);document.getElementById("ring").style.setProperty("--progress",pct+"%");document.getElementById("percent").textContent=pct+"%";document.getElementById("track").innerHTML=modules.map(m=>{let done=m.topics.filter((t,i)=>completed.includes(m.key+"-"+i)).length;return `<div><b>${m.name}</b><span>${done}/${m.topics.length} ${done===m.topics.length?"✓":""}</span></div>`}).join("");document.getElementById("progress").innerHTML=`<div class="panel"><h2>📊 Your Progress Tracker</h2><h3>${pct}% complete</h3><div class="bar"><span style="width:${pct}%"></span></div><p>You have completed ${completed.length} of ${total} learning cards. Keep taking one little step at a time, Madamjiii! 💗</p>${modules.map(m=>`<div class="lesson"><b>${m.icon} ${m.name}</b><p>${m.topics.filter((t,i)=>completed.includes(m.key+"-"+i)).length} / ${m.topics.length} concepts completed</p></div>`).join("")}<button class="btn soft" onclick="showView('modules')">Continue studying</button></div>`;}
+function openModule(key){let m=modules.find(x=>x.key===key);showView("modules");let html=`<div class="panel"><h2>${m.icon} ${m.name}</h2><p>${m.desc}</p>`;m.topics.forEach((t,i)=>{let id=key+"-"+i,done=completed.includes(id);html+=`<article class="lesson"><h3>${i+1}. ${t[0]} ${done?"✓":""}</h3><p>${t[1]}</p><p><b>Easy example:</b> ${t[2]}</p><button class="btn ${done?"soft":""}" onclick="markDone('${id}')">${done?"Completed ✓":"Mark as learned"}</button></article>`});html+=`<button class="btn secondary" onclick="showView('quiz')">Practice quiz →</button></div>`;document.getElementById("modules").innerHTML=html;}
+function markDone(id){if(!completed.includes(id))completed.push(id);save();let key=id.split("-")[0];openModule(key);}
+const questions=[
+["Which testing checks individual components in isolation?",["Integration testing","Unit testing","System testing","UAT"],1,"Unit testing checks a small unit/component in isolation."],
+["A defect is fixed. What should QA do next?",["Close without checking","Retest the fix","Delete test cases","Skip testing"],1,"Retest confirms the reported defect is fixed."],
+["Which Selenium locator is often preferred when stable and unique?",["Random XPath","Unique ID","Index only","Page text always"],1,"A stable unique ID is generally simple and robust."],
+["Which HTTP method is commonly used to retrieve data?",["POST","DELETE","GET","PATCH"],2,"GET is used to retrieve a resource."],
+["What does SQL WHERE do?",["Sorts results","Filters rows","Creates a database","Counts all columns"],1,"WHERE applies a condition to filter rows."],
+["What is regression testing?",["Only testing a new feature","Checking existing features after changes","Testing only UI colors","A production deployment"],1,"Regression checks existing behavior after code changes."],
+["Which TestNG annotation marks a test method?",["@BeforeSuite","@Test","@AfterClass","@DataProvider only"],1,"TestNG @Test marks a test method."],
+["HTTP status 401 generally indicates:",["Created","Unauthorized","Not Found","Server Error"],1,"401 indicates the request is unauthenticated/unauthorized."],
+["Which SQL join returns matching rows from both tables?",["INNER JOIN","LEFT JOIN","CROSS JOIN","FULL table scan"],0,"INNER JOIN returns rows with matches in both tables."],
+["Expected result in a test case means:",["What actually happened","The behavior that should happen","The bug priority","The browser version"],1,"Expected result states the correct intended behavior."]
+];
+let qi=0,score=0,answered=false;
+function renderQuiz(){document.getElementById("quiz").innerHTML=`<div class="panel"><h2>❓ Daily QA Quiz</h2><p>One question at a time—learn from every answer!</p><div class="bar"><span style="width:${(qi/questions.length)*100}%"></span></div><div id="qbox"></div></div>`;showQuestion();}
+function showQuestion(){if(qi>=questions.length){quizDone.push(new Date().toDateString());save();document.getElementById("qbox").innerHTML=`<h3>🎉 Quiz complete!</h3><p>You scored ${score} out of ${questions.length}.</p><p>${score>=7?"Amazing work, future QA Engineer! 💗":"Practice makes progress—try again and grow stronger!"}</p><button class="btn" onclick="qi=0;score=0;renderQuiz()">Try again</button>`;return;}let q=questions[qi];answered=false;document.getElementById("qbox").innerHTML=`<div class="question">Q${qi+1}/${questions.length}. ${q[0]}</div><div class="answers">${q[1].map((a,i)=>`<button onclick="answer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div><div id="feedback" class="feedback"></div><button id="next" class="btn secondary hidden" onclick="qi++;showQuestion()">Next question →</button>`;}
+function answer(i){if(answered)return;answered=true;let q=questions[qi],good=i===q[2];if(good)score++;document.getElementById("feedback").innerHTML=(good?"✅ Correct! ":"💡 Not quite. ")+q[3];document.getElementById("next").classList.remove("hidden");}
+function renderInterview(){let list=[["Tell me about yourself.","I am a software tester with experience in manual testing of web applications. I work on understanding requirements, preparing and executing test cases, reporting defects, and retesting fixes. I am also building my skills in Selenium with Java, TestNG, and API testing."],["How do you test a login page?","I cover valid and invalid credentials, blank fields, password masking, field validations, locked users, session behavior, error messages, and usability; I also check API behavior if accessible."],["What is your approach when a bug is not reproducible?","I verify the environment and test data, repeat the steps, check logs or network details where available, ask for clarification, and document the frequency and evidence."],["How would you explain a project?","Explain the application's goal, main modules, your testing responsibilities, test types and tools, a meaningful defect you found, and what happened after it was fixed. Keep it truthful and clear."]];document.getElementById("interview").innerHTML=`<div class="panel"><h2>👩‍💻 Interview Prep</h2><p>Read the sample answer aloud, then explain it in your own words.</p>${list.map((x,i)=>`<details class="lesson" ${i===0?"open":""}><summary><b>${x[0]}</b></summary><p>${x[1]}</p></details>`).join("")}<button class="btn" onclick="showView('quiz')">Practice questions →</button></div>`;}
+function renderMotivation(){document.getElementById("motivation").innerHTML=`<div class="panel motivation"><h2>💗 Motivation Zone</h2><blockquote>“Madamjiii, you don't need to be perfect or finish everything today. Just begin. One concept, one question, one tiny step—your effort is building the confident QA Engineer you dream of becoming. I believe in you, always. — Your Makdya ♡”</blockquote><p>🌷 Today's reminder: progress over perfection.</p><button class="btn" onclick="showView('modules')">Let's study a little →</button></div>`;}
+function renderNote(){let unlocked=completed.length>=1||quizDone.length>0;document.getElementById("note").innerHTML=`<div class="panel gift"><h2>🎁 A Special Note for Madamjiii</h2><div style="font-size:55px">${unlocked?"💌":"🔒💗"}</div><h3>${unlocked?"Your little surprise is unlocked!":"Complete one lesson or quiz to unlock this note"}</h3><p>${unlocked?"I’m proud of you for showing up for yourself. Your dreams matter, your effort matters, and I’ll be cheering for every step you take. You’ve got this, Madamjiii! — Your Makdya ♡":"Start with one small study step, and come back to open your surprise."}</p><button class="btn secondary" onclick="showView('modules')">Study now</button></div>`;}
+function showView(view){document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));document.getElementById(view).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));if(view==="modules"){if(!document.getElementById("modules").innerHTML)document.getElementById("modules").innerHTML=`<div class="panel"><h2>📚 Choose a Study Module</h2><div class="modules">${modules.map(m=>`<div class="module"><div class="emoji">${m.icon}</div><h3>${m.name}</h3><p>${m.desc}</p><button class="btn" onclick="openModule('${m.key}')">Start Learning →</button></div>`).join("")}</div>`;}if(view==="quiz")renderQuiz();if(view==="interview")renderInterview();if(view==="progress")renderProgress();if(view==="motivation")renderMotivation();if(view==="note")renderNote();}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+renderCards();renderProgress();renderInterview();renderMotivation();renderNote();
+</script>
+<style>.lesson p{white-space:pre-wrap}.days span{display:inline-block;padding:6px 10px;margin:3px;border-radius:10px;background:#9be7d0}.opt{display:block;width:100%;text-align:left;margin:6px 0}</style>
+<script>
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const rows=t=>t.trim().split("\n").map(l=>l.split("~").map(esc));
+function add(key,text,icon,name,desc){let m=modules.find(x=>x.key===key);if(!m){m={key,icon,name,desc,topics:[]};modules.push(m)}m.topics.push(...rows(text))}
+add("manual",String.raw`
+7 testing principles~Testing shows defects exist; exhaustive testing is impossible; test early; defects cluster; repeating the same tests stops finding bugs; testing depends on context; bug-free does not mean useful.~If most bugs come from the payment module, test it more deeply (defect clustering).
+Verification vs Validation~Verification: are we building it right (reviews, no execution). Validation: are we building the right product (execution).~Reviewing the requirement document is verification; trying checkout on the app is validation.
+Levels of testing~Unit → Integration → System → Acceptance (UAT).~Price function, then cart with payment, then the whole shop, then the client approves.
+Functional testing types~Smoke: are main features working? Sanity: does one fix or change work? Regression: did old features break? Retesting: is the failed case fixed?~After a login fix: retest the login bug, then run regression on logout and profile.
+Non-functional testing~Performance, load, stress, security, usability, compatibility.~Load: 1000 users at expected peak. Stress: keep increasing until it breaks.
+Black, white and grey box~Black box uses no code knowledge; white box tests code paths; grey box uses partial knowledge such as the database.~Submit a form in the UI, then check the row with SQL (grey box).
+Equivalence partitioning~Split inputs into groups that behave alike and test one value per group.~Age 18–60: test 30 (valid), 10 and 70 (invalid).
+Boundary value analysis~Bugs hide at the edges, so test just below, on and above each limit.~Age 18–60: test 17, 18, 19, 59, 60, 61.
+Decision table testing~List combinations of conditions and the expected result of each.~Registered + coupon → discount; guest + coupon → ask to log in; no coupon → full price.
+State transition testing~Check valid and invalid moves between states.~3 wrong passwords move an account from Active to Locked.
+Error guessing and exploratory testing~Use experience to attack likely weak spots while learning the app.~Double-click Pay, press Back after logout, paste emojis into a name.
+Test plan~Document covering scope, approach, resources, schedule, risks, entry and exit criteria.~Exit: all critical cases run and no open critical bugs.
+Test case format~ID, title, precondition, steps, test data, expected result, actual result, status.~TC01 Valid login | user exists | enter email and password, click Login | dashboard opens.
+Severity vs Priority~Severity is the impact; priority is how soon to fix.~Misspelled company name: low severity, high priority. Crash in a rarely used report: high severity, low priority.
+RTM~Requirement Traceability Matrix maps requirements to test cases so nothing is missed.~REQ-01 Login → TC01, TC02, TC03.
+Agile and Scrum~Work in short sprints with planning, daily stand-up, review and retrospective.~Tester writes cases from a user story while the developer builds it.`);
+add("selenium",String.raw`
+Waits~Implicit wait applies to all element lookups; explicit wait waits for a specific condition. Avoid Thread.sleep and avoid mixing the two.~new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.elementToBeClickable(By.id("pay")));
+Alerts, frames, windows, dropdowns~Use switchTo() for alerts, frames and windows; Select for <select> lists.~driver.switchTo().alert().accept(); new Select(element).selectByVisibleText("India");
+Cucumber and BDD~Behaviour Driven Development describes behaviour in plain English that testers, developers and business all read. Cucumber runs it.~Files: login.feature, LoginSteps.java, TestRunner.java
+Gherkin feature file~Feature, Scenario, Given (context), When (action), Then (result), And.~Feature: Login\n  Scenario: Valid login\n    Given user is on login page\n    When user enters "gauri" and "pass123"\n    Then dashboard is shown
+Step definitions~Java methods matched to Gherkin steps.~@When("user enters {string} and {string}")\npublic void login(String u, String p) { loginPage.login(u, p); }
+Scenario Outline, Background, Hooks, Tags~Outline repeats a scenario with Examples data; Background runs common steps; @Before and @After set up and clean up; tags pick what to run.~Scenario Outline: Login\n  When user enters "<user>" and "<pass>"\n  Examples:\n    | user  | pass |\n    | gauri | 123  |
+Test runner~Connects features to step definitions and sets reports.~@CucumberOptions(features="src/test/resources/features", glue="steps", tags="@smoke", plugin={"html:target/report.html"})\npublic class TestRunner extends AbstractTestNGCucumberTests {}`);
+add("java",String.raw`
+JDK, JRE, JVM and main~JDK builds code, JRE runs it, JVM executes bytecode.~public static void main(String[] args) { System.out.println("Hi"); }
+Variables and data types~Primitives: int, double, char, boolean, long, float, byte, short. String is a class.~int age = 25; String name = "Gauri";
+Operators and conditions~Arithmetic, comparison, logical; if/else and switch.~if (marks >= 35) System.out.println("Pass"); else System.out.println("Fail");
+Loops~for, while, do-while and for-each.~for (int i = 1; i <= 5; i++) System.out.println(i);
+Arrays and Strings~Arrays have fixed size. Strings are immutable; compare with equals().~new StringBuilder("abc").reverse().toString(); // cba
+Methods and constructors~Methods hold behaviour; constructors set up objects; overloading reuses a name with different parameters.~LoginPage(WebDriver driver) { this.driver = driver; }
+Classes and objects~A class is a blueprint; an object is an instance.~LoginPage page = new LoginPage(driver);
+Encapsulation~Keep fields private and expose methods.~private By user = By.id("user"); public void enterUser(String u) {...}
+Inheritance~A child class reuses a parent with extends.~class LoginTest extends BaseTest {}
+Polymorphism~Overloading (compile time) and overriding (run time).~WebDriver driver = new ChromeDriver();
+Abstraction and interfaces~Show what something does, hide how. WebDriver is an interface.~interface Payment { void pay(int amount); }
+static, final, this, super~static belongs to the class; final cannot change; this is the current object; super is the parent.~static final String URL = "https://example.com";
+Exceptions~try, catch, finally, throw, throws.~try { driver.findElement(By.id("x")); } catch (NoSuchElementException e) { System.out.println("Missing"); }
+Collections~List keeps order, Set removes duplicates, Map stores key and value.~Map<String,String> data = new HashMap<>(); data.put("user","gauri");`,"☕","Java","Java basics to OOP for automation");
+add("playwright",String.raw`
+What is Playwright?~Microsoft's automation tool for Chromium, Firefox and WebKit, usable with TypeScript, JavaScript, Python, Java and .NET. These lessons use TypeScript.~npm init playwright@latest, then npx playwright test
+Selenium vs Playwright~Selenium: W3C WebDriver, very wide language and browser support, waits mostly written by you. Playwright: auto-waiting, built-in runner (Node), trace viewer, network mocking.~driver.findElement(By.id("user")).sendKeys("g") becomes await page.locator('#user').fill('g')
+First test~A test gets a fresh page; actions are awaited.~import { test, expect } from '@playwright/test';\ntest('title', async ({ page }) => {\n  await page.goto('https://playwright.dev');\n  await expect(page).toHaveTitle(/Playwright/);\n});
+Locators~Prefer user-facing locators: getByRole, getByLabel, getByText, getByTestId.~await page.getByRole('button', { name: 'Login' }).click();
+Actions and auto-waiting~fill, click, check, selectOption, hover, press. Actions wait until the element is ready.~await page.getByLabel('Country').selectOption('India');
+Assertions~Web-first assertions retry until they pass or time out.~await expect(page.getByText('Welcome')).toBeVisible();
+Hooks, fixtures and config~beforeEach for setup; fixtures share objects; playwright.config.ts sets browsers, retries, baseURL.~test.beforeEach(async ({ page }) => { await page.goto('/login'); });
+Page Object Model~Keep locators and actions in a class per page.~class LoginPage { constructor(private page: Page) {}\n  async login(u: string) { await this.page.getByLabel('User').fill(u); } }
+Frames, popups, dialogs, uploads~No driver switching for frames; wait for popup events; handle dialogs with a listener.~page.frameLocator('#pay').getByText('OK');\npage.on('dialog', d => d.accept());\nawait page.setInputFiles('#file', 'cv.pdf');
+API testing and mocking~Call APIs with request, or fake responses with route.~await page.route('**/api/items', r => r.fulfill({ json: [] }));
+Debugging, traces and parallel runs~UI mode, debugger, codegen, traces, reports and parallel workers.~npx playwright test --ui | --debug | npx playwright codegen`,"🎭","Playwright","Beginner lessons, compared with Selenium");
+modules.forEach(m=>m.topics.forEach(t=>t[2]=t[2].replace(/\\n/g,"\n")));
+add("projects",String.raw`
+E-commerce~Scenarios: search, cart, coupon, payment, order history. Q: Payment deducted but no order, what do you do? A: Note the transaction ID, check API, logs and database, report as critical with evidence.~Test: apply an expired coupon; change quantity to 0; double-click Pay.
+Banking~Scenarios: login, OTP, fund transfer, statement. Q: How do you test transfer? A: Valid amount, limits, insufficient balance, wrong account, timeout, and both balances in the database.~Balance ₹1000: try 1000, 1001, 0 and -1.
+Healthcare~Scenarios: registration, appointment booking, reports, roles. Q: Biggest risk? A: Wrong or exposed patient data, so test access control and privacy.~Two users book the same slot at once: only one succeeds.
+Education (LMS)~Scenarios: enrol, watch lesson, quiz, certificate. Q: How do you test a timed quiz? A: Auto-submit, refresh, network loss, score accuracy.~Close the browser mid-quiz and reopen.`);
+const QA=rows(`
+HR~Tell me about yourself.~Present, skills, proof, goal.~I am a QA learner. I know manual testing, Java basics and Selenium. I practised on a shopping site by writing test cases and bug reports. I want to grow in automation.
+HR~Why QA?~Link a real trait to the job.~I notice small details and like thinking how a user could get stuck. In a practice login form I tried spaces and found they were accepted.
+HR~Strengths and weakness?~One honest weakness with action.~I am careful and curious. I used to hesitate to ask questions, so now I list doubts and raise them the same day.
+HR~Why should we hire you?~Match their need.~I have testing basics, I practise daily and I write clear bug reports others can reproduce.
+HR~Where do you see yourself in 5 years?~Realistic growth.~As a strong automation engineer who can own a framework and guide juniors.
+HR~Salary expectation?~Research first, give a range.~Based on the role and market I expect a fair range, and I am open to discussing it.
+HR~Do you have questions for us?~Always ask one.~What does a tester's first three months look like here?
+Scenario~Developer says it is not a bug.~Use evidence, not argument.~I share steps, screenshot and the requirement line. If still unclear, I ask the product owner.
+Scenario~One day left, too many test cases.~Prioritise by risk.~I run smoke and critical flows like login and payment first, then tell the lead what was not tested.
+Scenario~A bug is found in production.~Reproduce, report, learn.~I reproduce it, log it with impact, verify the fix, run regression and add a test case.
+Scenario~Requirements are unclear or missing.~Ask and record assumptions.~I ask the analyst, explore similar features and get my assumptions confirmed.
+Scenario~Bug cannot be reproduced.~Collect context.~I check device, browser, data and logs, record the screen and keep the ticket with those details.
+Scenario~How would you test a lift or a pen?~Cover function, limits, safety, usability.~For a lift: floor buttons, overload, door sensor, power cut, two calls at once.`);
+function renderInterview(){document.getElementById("interview").innerHTML=`<div class="panel"><h2>👩‍💻 Interview Prep</h2><p>Sample answers: change them to match your own real experience.</p>`+["HR","Scenario"].map(g=>`<h3>${g==="HR"?"HR and introduction":"Scenario based"}</h3>`+QA.filter(q=>q[0]===g).map(q=>`<details class="lesson"><summary><b>${q[1]}</b></summary><p><i>Tip: ${q[2]}</i></p><p>${q[3]}</p></details>`).join("")).join("")+`</div>`}
+const BANK=rows(`
+Which checks that a fix works?~Retesting~Smoke testing~Load testing
+Age 18–60: which is a boundary set?~17, 18, 19~25, 30, 35~1, 100, 500
+Severity means~Impact of the defect~Order of fixing~Who found it
+RTM maps requirements to~Test cases~Developers~Servers
+Verification is done mainly by~Reviews~Running the app~Load tools
+Testing edges of a range is called~Boundary value analysis~Smoke testing~UAT
+Who usually performs UAT?~End users or client~Compiler~Database
+Which wait targets a condition?~Explicit wait~Implicit wait~Thread.sleep
+In Gherkin, the action step is~When~Given~Then
+Which runs before each scenario?~@Before~@After~Examples
+Page Object Model separates~Page details from tests~Java from JVM~Bugs from builds
+Which locator should be unique?~id~className~tagName
+Select class handles~<select> dropdowns~Alerts~Frames
+404 means~Not found~Success~Server crashed
+Which method usually creates data?~POST~GET~DELETE
+Which clause filters rows?~WHERE~ORDER BY~SELECT
+Join keeping all left rows~LEFT JOIN~INNER JOIN~CROSS JOIN
+Which executes bytecode?~JVM~JDK docs~IDE
+Which collection removes duplicates?~Set~List~Array
+Compare String content with~equals()~==~=
+Inheritance keyword~extends~static~final
+Java block that always normally runs~finally~catch~throw
+Playwright's role locator~getByRole~findByRole~By.role
+Playwright actions before clicking~Wait automatically~Need Thread.sleep~Reload the page
+Run Playwright tests~npx playwright test~mvn playwright~node run
+Which is non-functional?~Performance testing~Login validation~Cart total
+Smoke testing checks~Main features work~Every field~Only colours
+Bug first status is usually~New~Closed~Verified
+Stress testing goes~Beyond expected load~Below normal load~Only on UI text
+Given describes~Starting context~Final result~Report format`);
+const CHEER=["Day 1, Gauri! Starting is the brave part, and you just did it. 💗","Back again. That is how skills grow.","One concept today is enough to move forward.","Mistakes here are free practice.","You know more than you did last week.","Explain one answer aloud: interview practice done.","Be proud of showing up. ✨"];
+const day=()=>new Date().toLocaleDateString("en-CA");
+const hist=()=>JSON.parse(localStorage.getItem("qaDaily")||"{}");
+let DQ,di,ds;
+function renderQuiz(){const h=hist(),t=day(),n=Object.keys(h).length+(t in h?0:1);const d=Math.floor(Date.parse(t)/864e5);DQ=[0,1,2,3,4].map(i=>BANK[(d*5+i)%BANK.length]);di=0;ds=0;
+let streak=0,x=Date.parse(t);if(!(t in h))x-=864e5;while(new Date(x).toISOString().slice(0,10) in h){streak++;x-=864e5}
+document.getElementById("quiz").innerHTML=`<div class="panel motivation"><b>${CHEER[(n-1)%CHEER.length]}</b></div><div class="panel"><h2>❓ Daily Quiz, day ${n}</h2><p>Streak: ${streak} 🔥</p><div id="qbox"></div></div><div class="panel days"><h2>📅 Tracker</h2>${Object.entries(h).slice(-30).map(([k,v])=>`<span>${k}: ${v}/5</span>`).join("")||"<p>Finish today's quiz to add your first day.</p>"}</div>`;
+if(t in h)document.getElementById("qbox").innerHTML=`<p>Today is done: ${h[t]}/5. A new set arrives tomorrow. 💗</p>`;else ask()}
+function ask(){const q=DQ[di],o=[1,2,3].sort(()=>Math.random()-.5);document.getElementById("qbox").innerHTML=`<h3>${di+1}. ${q[0]}</h3>`+o.map(i=>`<button class="btn soft opt" data-i="${i}" onclick="pick(${i})">${q[i]}</button>`).join("")+`<div id="fb"></div>`}
+function pick(i){if(i===1)ds++;document.querySelectorAll(".opt").forEach(b=>b.disabled=true);document.getElementById("fb").innerHTML=`<p>${i===1?"✅ Correct!":"Answer: "+DQ[di][1]}</p><button class="btn" onclick="nextQ()">${di<4?"Next":"Finish"}</button>`}
+function nextQ(){if(++di<5)return ask();const h=hist();h[day()]=ds;localStorage.setItem("qaDaily",JSON.stringify(h));quizDone.push(new Date().toDateString());save();renderQuiz()}
+["java","playwright"].forEach(k=>{const m=modules.find(x=>x.key===k),b=document.createElement("button");b.textContent=m.icon+" "+m.name;b.onclick=()=>{openModule(k);document.querySelectorAll(".nav button").forEach(n=>n.classList.toggle("active",n===b))};document.querySelector('.nav [data-view="quiz"]').before(b)});
+renderCards();renderProgress();renderInterview();
+</script>
+<style>
+main,.grid>*,.lower>*,.panel{min-width:0}
+.panel,.lesson{overflow-wrap:anywhere}
+.days span{font-size:13px}
+@media(max-width:950px){
+.layout{display:block}
+.sidebar{position:sticky;top:0;z-index:10;padding:8px 10px}
+.brand{font-size:17px;margin:2px 0 6px}.brand br{display:none}
+.nav{gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav button{flex:0 0 auto;margin:0;min-height:44px}
+}
+@media(max-width:540px){
+main{padding:10px}
+.hero{padding:16px;border-radius:18px}.hero h1{font-size:24px}
+.panel h2,.content-view h2{font-size:19px}
+.panel h2 .btn{float:none!important;display:block;margin-top:8px}
+.content-view .lesson{padding:12px}
+.btn,.answers button,summary{min-height:44px}
+summary{padding:10px 0}
+}
+</style>
+<script>
+document.querySelector(".nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!matchMedia("(max-width:950px)").matches)return;document.querySelector(".hero").classList.toggle("hidden",b.dataset.view!=="home");b.scrollIntoView({inline:"center",block:"nearest"});window.scrollTo(0,0)});
+</script>
+<script>
+(()=>{const R=String.raw,nl=a=>a.map(s=>esc(s.trim().replace(/\\n/g,"\n")));
+const mod=k=>modules.find(x=>x.key===k);
+const more=(k,t)=>t.trim().split("\n").forEach(l=>mod(k).topics.push(nl(l.split("~"))));
+mod("manual").topics[1]=nl([R`SDLC and STLC in detail`,R`1. What is SDLC?\nSoftware Development Life Cycle: the full process of building software, from idea to maintenance.\n\nSDLC phases\n1. Requirement: collect business needs. Output: BRD/SRS.\n2. Planning: cost, time, team, risks. Output: project plan.\n3. Design: architecture, database, screens. Output: HLD and LLD.\n4. Development: developers write and unit test code. Output: build.\n5. Testing: testers find defects. Output: test report.\n6. Deployment: release to users.\n7. Maintenance: fix and improve.\n\n2. What is STLC?\nSoftware Testing Life Cycle: the testing steps inside SDLC.\n\nSTLC process (entry → work → exit)\n1. Requirement analysis: SRS available → find testable points and doubts → RTM started, doubts listed.\n2. Test planning: requirements clear → scope, effort, tools, roles, risks → approved test plan.\n3. Test case development: plan approved → write cases and data, review → reviewed cases.\n4. Environment setup: design ready → server, database, devices, smoke test → environment ready.\n5. Execution: stable build → run cases, log bugs, retest, regression → results and defect report.\n6. Closure: exit criteria met → summary, metrics, lessons → closure report.\n\nDifference: SDLC builds the whole product; STLC checks its quality.`,R`Online shopping "coupon" feature\nSDLC: client asks for coupons → team plans 2 weeks → designs coupon table and box → codes → tests → releases → fixes later.\nSTLC: tester asks "can two coupons combine?" → plans → writes valid, expired and minimum-amount cases → sets up test coupons → runs and logs bugs → shares closure report.`]);
+more("manual",R`
+SDLC models~Waterfall: one phase after another, suits fixed requirements.\nV-Model: each development phase has a matching test level.\nIterative: build in repeated versions.\nSpiral: repeated cycles driven by risk.\nAgile: short sprints with frequent feedback.~Government form with fixed rules: Waterfall. Food delivery app that changes monthly: Agile.
+Bug life cycle in detail~New → Assigned → Open → Fixed → Retest → Verified → Closed.\nOther paths: Reopened (still fails), Rejected (not a defect), Duplicate, Deferred (fix later).~You log "Pay button dead", developer fixes, you retest, it still fails on mobile, so you reopen it.
+Writing a good bug report~Include ID, title, environment, build, steps, test data, expected, actual, severity, priority and screenshot.~Title: Login fails for email with capital letters. Steps: open login, enter Test@x.com, click Login. Expected: dashboard. Actual: error.
+Test scenario vs test case vs test script~Scenario: what to test. Case: how to test, with steps and expected result. Script: the automated code.~Scenario: verify login. Case: valid email and password opens dashboard. Script: Selenium method doing it.
+QA vs QC vs Testing~QA improves the process to prevent defects. QC checks the product to detect them. Testing is one QC activity.~Review checklist = QA; running cases = QC.
+Scrum in detail~Roles: Product Owner, Scrum Master, Developers (testers included). Events: sprint planning, daily scrum, review, retrospective. Artifacts: product backlog, sprint backlog, increment.~Story: "As a user I reset my password". Acceptance: link expires in 15 minutes, so test at 14 and 16.`);
+more("selenium",R`
+WebDriver architecture and setup~Your Java code sends W3C WebDriver commands to a browser driver, which controls the browser. Selenium Manager can fetch the driver.~WebDriver d = new ChromeDriver();\nd.get("https://example.com");\nd.quit();
+XPath and CSS in depth~Use relative XPath. CSS is short and readable; XPath can also find by text and move to parents.~//button[text()='Login']\n//input[contains(@id,'user')]\n//label[text()='Email']/following-sibling::input\nCSS: input[name='email']
+Common exceptions~NoSuchElement: wrong locator or too early. StaleElementReference: page redrew. ElementClickIntercepted: something covers it. Timeout: wait condition never met.~For stale element, locate it again after the page updates.
+Framework structure~Base class, page objects, tests, utilities, config, test data and reports.~src/test/java/pages, tests, utils\ntestng.xml runs the suite; mvn test starts it.`);
+more("java",R`
+OOP inside an automation framework~Encapsulation: private locators. Inheritance: tests extend BaseTest. Polymorphism: WebDriver can be Chrome or Firefox. Abstraction: page methods hide clicks.~public class LoginTest extends BaseTest { @Test public void valid() { new LoginPage(driver).login("a","b"); } }
+Interview programs~Practise reverse, palindrome, duplicates and counting.~String s="madam"; boolean p = new StringBuilder(s).reverse().toString().equals(s);`);
+more("playwright",R`
+Project structure and config~tests folder holds specs; playwright.config.ts holds settings.~use: { baseURL: 'https://example.com', trace: 'on-first-retry' },\nretries: 1
+Reusing login~Log in once, save the browser state, and load it in other tests.~await page.context().storageState({ path: 'auth.json' });\ntest.use({ storageState: 'auth.json' });`);
+more("api",R`
+API, request and response~An API lets two programs talk. A request has method, URL, headers and body; a response has status, headers and body.~POST /login with {"email":"a@x.com"} returns 200 and a token.
+Status codes and authentication~200 OK, 201 Created, 204 No Content, 400 bad input, 401 not authenticated, 403 not allowed, 404 not found, 500 server error. Auth: API key, Basic, Bearer token.~Call /admin with a normal user token: expect 403.
+What to verify in API testing~Status, body values, schema, headers, response time, negative input and database effect. PUT replaces, PATCH updates part.~Create a user, GET it, delete it, GET again and expect 404.`);
+more("sql",R`
+Keys and constraints~Primary key is unique and not null; foreign key links tables; unique and check restrict values.~orders.user_id refers to users.id
+INSERT, UPDATE, DELETE~Change data. Always use WHERE with update or delete.~UPDATE users SET city='Pune' WHERE id=5;
+HAVING, subquery and duplicates~WHERE filters rows; HAVING filters groups.~SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*)>1;`);
+more("projects",R`
+Food delivery~Modules: search, cart, payment, tracking. Flow: order → restaurant accepts → rider → delivered.~Restaurant closes while the item is in the cart.
+Travel booking~Modules: search, seat selection, payment, cancellation and refund.~Two users pick the same seat; payment times out.`);
+QA.push(...R`
+Scenario~Explain STLC from your work.~Go phase by phase with one feature.~For a login feature I clarify requirements, plan, write cases, check the environment, execute, log defects, retest and share a summary.
+Scenario~Smoke test fails on a new build.~Stop and report.~I reject the build, share evidence and wait for a fix before detailed testing.
+Scenario~A critical bug appears just before release.~State the risk; the team decides.~I report impact, affected users and workaround so the owner can decide to fix or delay.`.trim().split("\n").map(l=>l.split("~").map(esc)));
+})();
+renderCards();renderProgress();renderInterview();
+</script>
+<script>
+(()=>{const R=String.raw,rows=t=>t.trim().split("\n").map(l=>l.split("~").map(s=>esc(s).replace(/\\n/g,"\n")));
+const more=(k,t)=>modules.find(x=>x.key===k).topics.push(...rows(t));
+modules.push({key:"vs",icon:"⚔️",name:"Selenium vs Playwright",desc:"Interview questions answered in depth",topics:[]});
+more("vs",R`
+Q. How does each one talk to the browser?~Selenium sends W3C WebDriver commands through a browser driver, mostly as separate HTTP requests. Playwright keeps one open connection to the browser, so it can also listen to events such as network calls and popups as they happen. Selenium is adding similar ability through WebDriver BiDi.~Like sending separate letters (Selenium) compared with staying on a phone call (Playwright).
+Q. How is waiting different?~In Selenium you decide what to wait for, usually with WebDriverWait. Playwright checks that an element is ready before acting and retries its assertions. You still wait for business events such as a report finishing.~Selenium: wait.until(ExpectedConditions.elementToBeClickable(save)).click();\nPlaywright: await save.click();
+Q. What happens if a locator matches two elements?~Selenium findElement silently takes the first. A Playwright action fails with a strictness error, which exposes a weak locator early.~Two "Delete" buttons: narrow it with page.getByRole('row', { name: 'Gauri' }).getByRole('button', { name: 'Delete' })
+Q. What about stale elements?~A Selenium WebElement points to one found node, so a redraw makes it stale. A Playwright locator is a description that is searched again at each action.~After a cart refresh, Selenium may need findElement again; the Playwright locator still works.
+Q. How do you handle two users or tabs?~Selenium switches between window handles, and a second user often means a second driver. Playwright creates isolated browser contexts, each with its own cookies.~const admin = await browser.newContext();\nconst user = await browser.newContext();
+Q. Frames and shadow DOM?~Selenium switches into a frame and back, and uses getShadowRoot() for shadow DOM. Playwright uses frameLocator, and its CSS and role locators reach into open shadow roots; XPath does not.~driver.switchTo().frame("pay"); ... driver.switchTo().defaultContent();\npage.frameLocator('#pay').getByLabel('Card').fill('4111');
+Q. How do tests run in parallel?~Selenium relies on TestNG or JUnit for threads and on Grid for many machines; each thread needs its own driver. Playwright Test runs worker processes and can split a suite with shards.~testng.xml: parallel="methods" thread-count="4"\nnpx playwright test --workers=4 --shard=1/2
+Q. How do you debug a failure?~Selenium: logs, screenshots and reporting tools you add. Playwright: the trace viewer shows each step with page snapshots, console and network.~npx playwright show-trace trace.zip
+Q. Can they test mobile apps?~Neither tests native apps by itself. Playwright emulates mobile browsers (screen, touch, user agent); native apps usually use Appium, which builds on the WebDriver protocol.~devices['Pixel 7'] checks a website layout, not an Android app.
+Q. Which would you choose?~Choose by project. Selenium: existing Java framework, wide browser and grid needs. Playwright: new modern web app, fast setup, network mocking.~Do not say one is always better; explain the trade-off.
+Q. How would you migrate from Selenium to Playwright?~Move in small parts: start with smoke tests, reuse test cases and data, redesign locators, drop manual waits, run both until results are trusted.~Migrate login first, compare a week of runs, then move checkout.`);
+more("manual",R`
+How to write test cases from one requirement~Read the rule, list inputs, then cover valid, invalid, boundary, empty and unusual actions.~Rule: password 8–12 characters. Try 7, 8, 12, 13, empty, only spaces, pasted text.
+Testing a new build step by step~Read release notes → smoke → verify fixes → test the new feature → regression → report.~If smoke fails, stop and send the build back.`);
+more("selenium",R`
+Why tests become flaky~Common causes: timing, shared data, weak locators and test order. Find the cause before adding retries.~A test passing alone but failing in parallel often shares one user account or a static driver.`);
+more("java",R`
+ThreadLocal driver for parallel runs~Gives each test thread its own browser.~static ThreadLocal<WebDriver> d = new ThreadLocal<>();\nd.set(new ChromeDriver()); d.get().quit(); d.remove();`);
+more("playwright",R`
+async and await for beginners~Browser work takes time. await pauses that test until the step finishes. Forgetting it causes confusing failures.~await page.goto('/'); await page.getByText('Login').click();
+Data-driven tests~Loop over data to create one test per row.~for (const u of users) test('login ' + u.name, async ({ page }) => { /* steps */ });`);
+more("api",R`
+Request chaining~Use a value from one response in the next request.~Login → save token → create order → save id → GET the order with that id.`);
+more("sql",R`
+Checking UI actions in the database~After an action, confirm the saved data matches the screen.~SELECT status, total FROM orders WHERE id = 101;`);
+})();
+renderCards();renderProgress();
+{const b=document.createElement("button");b.textContent="⚔️ Selenium vs Playwright";b.onclick=()=>{openModule("vs");document.querySelectorAll(".nav button").forEach(n=>n.classList.toggle("active",n===b))};document.querySelector('.nav [data-view="quiz"]').before(b)}
+</script>
+</body></html>
